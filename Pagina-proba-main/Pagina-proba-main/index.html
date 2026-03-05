@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Probabilidad y Estadística - App Académica</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="background-overlay"></div>
+    
+    <header>
+        <h1>Probabilidad y Estadística</h1>
+        <p>Herramienta Académica Completa</p>
+    </header>
+
+    <main class="container">
+        <!-- Sección 1: Ingreso de Datos -->
+        <section id="datos" class="card">
+            <h2>1. Ingreso de Datos</h2>
+            <div class="input-group">
+                <textarea id="dataInput" placeholder="Ingrese datos separados por comas (ej. 1000, 2500, 1200...)"></textarea>
+                <div class="buttons">
+                    <button onclick="procesarDatosManual()" class="btn-primary">Procesar Manual</button>
+                    <button onclick="generarAleatorios()" class="btn-secondary">Generar 20 Aleatorios</button>
+                    <button onclick="limpiarDatos()" class="btn-danger">Limpiar</button>
+                </div>
+            </div>
+            <div id="dataDisplay" class="data-preview">
+                Esperando datos... (Mínimo 4 elementos para cálculos básicos, se recomiendan 20)
+            </div>
+        </section>
+
+        <!-- Sección 2: Cálculos Estadísticos -->
+        <section id="estadisticas" class="card">
+            <h2>2. Medidas de Tendencia Central y Dispersión</h2>
+            <div class="stats-grid">
+                <div class="stat-item"><span>Media:</span> <strong id="res-media">-</strong></div>
+                <div class="stat-item"><span>Mediana:</span> <strong id="res-mediana">-</strong></div>
+                <div class="stat-item"><span>Moda:</span> <strong id="res-moda">-</strong></div>
+                <div class="stat-item"><span>Mínimo:</span> <strong id="res-min">-</strong></div>
+                <div class="stat-item"><span>Máximo:</span> <strong id="res-max">-</strong></div>
+                <div class="stat-item"><span>Rango:</span> <strong id="res-rango">-</strong></div>
+            </div>
+        </section>
+
+        <!-- Sección 3: Tabla de Frecuencias -->
+        <section id="frecuencias" class="card">
+            <h2>3. Tabla de Frecuencias</h2>
+            <div class="table-container">
+                <table id="tablaFrecuencias">
+                    <thead>
+                        <tr>
+                            <th>Dato (x)</th>
+                            <th>fi</th>
+                            <th>fr</th>
+                            <th>Fi</th>
+                            <th>Fr</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Se llena con JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Sección 4: Gráficas -->
+        <section id="graficas" class="card">
+            <h2>4. Representación Gráfica</h2>
+            <div class="charts-grid">
+                <div class="chart-container"><canvas id="hist-poly"></canvas></div>
+                <div class="chart-container"><canvas id="ojiva"></canvas></div>
+                <div class="chart-container"><canvas id="pareto"></canvas></div>
+            </div>
+        </section>
+
+        <!-- Sección 5: Operaciones con Conjuntos -->
+        <section id="conjuntos" class="card">
+            <h2>5. Operaciones con Conjuntos</h2>
+            <div class="input-double">
+                <input type="text" id="setA" placeholder="Conjunto A (ej: 1,2,3,4)">
+                <input type="text" id="setB" placeholder="Conjunto B (ej: 3,4,5,6)">
+            </div>
+            <div class="buttons">
+                <button onclick="calcularConjuntos()">Calcular</button>
+            </div>
+            <div class="results-box" id="res-conjuntos">
+                <!-- Resultados aquí -->
+            </div>
+        </section>
+
+        <!-- Sección 6: Probabilidad Básica -->
+        <section id="probabilidad" class="card">
+            <h2>6. Probabilidad Básica P(A)</h2>
+            <div class="input-double">
+                <input type="number" id="favorables" placeholder="Casos Favorables">
+                <input type="number" id="totales" placeholder="Casos Posibles">
+            </div>
+            <div class="results-box" id="res-prob-basica">
+                Procedimiento: P(A) = favorable / total
+            </div>
+        </section>
+
+        <!-- Sección 7: Regla Multiplicativa y Diagrama de Árbol -->
+        <section id="arbol" class="card">
+            <h2>7. Probabilidad Conjunta y Árbol</h2>
+            <p class="instruction">Define eventos sucesivos (ej: Moneda, dado)</p>
+            <div id="tree-container" class="tree-viz">
+                <!-- SVG Dinámico -->
+            </div>
+        </section>
+
+        <!-- Sección 8: Combinatoria -->
+        <section id="combinatoria" class="card">
+            <h2>8. Permutaciones y Combinaciones</h2>
+            <div class="input-double">
+                <input type="number" id="nVal" placeholder="n (total)">
+                <input type="number" id="rVal" placeholder="r (muestra)">
+            </div>
+            <div class="results-box" id="res-combinatoria">
+                <!-- Resultados -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 - Proyecto de Probabilidad y Estadística</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
